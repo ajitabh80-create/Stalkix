@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stalix Chemical Industries: Bond Forever</title>
+<meta name="description" content="Stalix Chemical Industries, Morbi. ST-108 polymer modified tile adhesive, tile grout and epoxy grout. Bond Forever.">
+<meta name="claude:search" content="A scroll-driven 3D website for Stalix Chemical Industries, a tile adhesive and grout maker in Morbi, India. Scrolling flies a camera past an ST-108 adhesive bag, tiles dropping into a floor and an epoxy grout bucket. Similar to a product launch microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;1,800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e9e8;--ink:#232527;--orange:#e8741c;--olive:#4b5a2c;--mute:#5d6164;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{background:#d7dadb}body{margin:0;color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+#bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 50vmax at calc(8% + var(--t,0)*80%) calc(12% + var(--t,0)*20%),rgba(232,116,28,.30),transparent 60%),radial-gradient(55vmax 45vmax at calc(95% - var(--t,0)*70%) 90%,rgba(75,90,44,.30),transparent 62%),repeating-linear-gradient(0deg,rgba(35,37,39,.05) 0 1px,transparent 1px 84px),repeating-linear-gradient(90deg,rgba(35,37,39,.05) 0 1px,transparent 1px 84px),linear-gradient(160deg,#f6f5f2 0%,#d7dadb 55%,#bcc2c3 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#track{height:500vh}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px)}
+.logo{display:block;text-decoration:none;color:var(--ink);line-height:1}
+.logo b{display:block;font-style:italic;font-weight:800;font-size:30px;letter-spacing:.02em;padding-bottom:5px;border-bottom:3px solid var(--orange)}
+.logo small{display:block;font-family:"Archivo Narrow",sans-serif;font-size:11px;letter-spacing:.32em;margin-top:5px;text-align:center}
+.nav a{color:#17120c;background:var(--orange);text-decoration:none;font-weight:500;border:2px solid var(--orange);padding:11px 20px;transition:background .2s,color .2s,border-color .2s}
+.nav a:hover,.nav a:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff;outline:none}
+.cap{position:fixed;z-index:3;left:clamp(20px,5vw,80px);bottom:clamp(96px,14vh,140px);max-width:min(520px,88vw);opacity:0;will-change:opacity,transform}
+.cap h1,.cap h2{font-style:italic;font-weight:800;font-size:clamp(38px,6.4vw,92px);line-height:.95;margin:0 0 20px;letter-spacing:-.01em}
+.cap p{font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:var(--mute);margin:0;max-width:44ch}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:22px 0 0;font-size:15px;border-left:3px solid var(--orange);padding-left:16px}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:500}
+.cap.r{left:auto;right:clamp(20px,5vw,80px);text-align:right}
+.cap.r p{margin-left:auto}
+#rail{position:fixed;right:0;top:0;bottom:0;width:4px;background:rgba(35,37,39,.12);z-index:6}
+#rail i{display:block;width:100%;height:0;background:var(--orange)}
+footer{position:relative;z-index:4;background:var(--ink);color:#f1f1ef;padding:clamp(64px,12vw,160px) clamp(20px,5vw,80px) 48px}
+footer h2{font-style:italic;font-weight:800;font-size:clamp(48px,11vw,170px);line-height:.9;margin:0 0 12px;letter-spacing:-.01em}
+footer .bar{height:6px;width:min(420px,60%);background:var(--orange);margin:0 0 56px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px;max-width:1100px}
+footer h3{font-family:"Archivo Narrow",sans-serif;font-size:22px;margin:0 0 10px;color:var(--orange)}
+footer p{margin:0 0 8px;line-height:1.6;color:#c9cbcb}
+.btn{display:inline-block;background:var(--orange);color:#17120c;font-weight:500;text-decoration:none;padding:16px 28px;margin-top:10px;transition:transform .2s,background .2s}
+.btn:hover,.btn:focus-visible{background:#fff;transform:translateY(-3px);outline:none}
+.fine{margin-top:80px;color:#8d9091;font-size:14px}
+.cap .btn{margin-top:22px}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:64px}
+.links a{color:#f1f1ef;text-decoration:none;border:2px solid #f1f1ef;padding:13px 22px;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.links a:hover,.links a:focus-visible{background:var(--orange);border-color:var(--orange);color:#17120c;outline:none}
+footer a.t{color:#f1f1ef;text-underline-offset:4px}
+.fab{position:fixed;z-index:8;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:2px solid var(--orange);padding:14px 20px;font:500 16px Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.fab:hover,.fab:focus-visible{background:var(--orange);color:#17120c;outline:none}
+.ai{position:fixed;z-index:9;right:20px;bottom:88px;width:min(380px,calc(100vw - 40px));height:min(540px,calc(100vh - 140px));display:flex;flex-direction:column;background:#f7f7f5;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--orange)}
+.ai[hidden]{display:none}
+.aih{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;padding:12px 16px}
+.aih b{font-style:italic;font-weight:800;letter-spacing:.02em}
+.aih button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.ailog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;line-height:1.5;font-size:15px;white-space:pre-wrap}
+.m.a{background:#fff;border-left:3px solid var(--orange);align-self:flex-start}
+.m.u{background:var(--ink);color:#fff;align-self:flex-end}
+.aiq{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px}
+.aiq button{background:transparent;border:2px solid var(--ink);padding:7px 12px;font:500 13px Archivo,sans-serif;cursor:pointer}
+.aiq button:hover{background:var(--ink);color:#fff}
+#aiForm{display:flex;border-top:2px solid var(--ink)}
+#aiIn{flex:1;border:0;padding:14px;font:15px Archivo,sans-serif;background:#fff;min-width:0}
+#aiForm button{background:var(--orange);border:0;padding:0 20px;font:500 15px Archivo,sans-serif;cursor:pointer}
+@media(max-width:700px){.fab span{display:none}.fab{padding:14px}}
+#intro{position:fixed;inset:0;z-index:30;background:#f6f5f2;display:grid;place-items:center;animation:out .8s 1.7s cubic-bezier(.7,0,.2,1) forwards}
+#intro div{text-align:center}
+#intro b{display:block;font-style:italic;font-weight:800;font-size:clamp(54px,12vw,120px);line-height:1}
+#intro u{display:block;height:6px;background:var(--orange);width:0;margin:6px auto 0;animation:draw .9s .35s cubic-bezier(.6,0,.2,1) forwards}
+#intro small{display:block;font-family:"Archivo Narrow",sans-serif;letter-spacing:.4em;margin-top:14px;opacity:0;animation:fade .5s 1s forwards}
+@keyframes draw{to{width:100%}}@keyframes fade{to{opacity:1}}@keyframes out{to{transform:translateY(-100%);visibility:hidden}}
+#big{position:fixed;z-index:-1;left:0;top:14vh;white-space:nowrap;font-style:italic;font-weight:800;font-size:19vw;line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(35,37,39,.11);pointer-events:none;user-select:none}
+#steps{position:fixed;z-index:5;left:clamp(14px,2.4vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+#steps button{background:none;border:0;border-left:3px solid rgba(35,37,39,.25);padding:4px 0 4px 12px;text-align:left;font:500 14px Archivo,sans-serif;color:var(--mute);cursor:pointer;transition:border-color .25s,color .25s,padding .25s}
+#steps button:hover,#steps button.on{border-color:var(--orange);color:var(--ink);padding-left:18px}
+@media(max-width:900px){#steps{display:none}}
+#range{position:relative;z-index:4;background:#eef0f0;border-top:8px solid var(--orange);padding:clamp(56px,9vw,120px) clamp(20px,5vw,80px)}
+#range h2{font-style:italic;font-weight:800;font-size:clamp(34px,5.4vw,72px);line-height:1;margin:0 0 40px;max-width:16ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1200px}
+.pc{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pc:hover{transform:translate(-6px,-6px);box-shadow:8px 8px 0 var(--orange)}
+.pc .top{height:200px;padding:20px;color:#fff;display:flex;align-items:flex-end;font-style:italic;font-weight:800;font-size:44px;line-height:1}
+.pc .in{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pc p{margin:0;line-height:1.55;color:var(--mute)}
+.pc button{margin-top:auto;align-self:flex-start;background:var(--ink);color:#fff;border:0;padding:13px 22px;font:500 15px Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.pc button:hover,.pc button:focus-visible{background:var(--orange);color:#17120c;outline:none}
+@media(prefers-reduced-motion:reduce){#intro{animation-duration:.01s;animation-delay:.1s}#intro u,#intro small{animation-duration:.01s;animation-delay:0s}}
+#fallback{display:none;position:fixed;inset:0;z-index:1;place-items:center;text-align:center;padding:30px}
+@media(max-width:700px){.cap.r{text-align:left;right:auto;left:20px}.cap.r p{margin-left:0}.cap{bottom:96px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top" aria-label="Stalix, Bond Forever"><b>STALIX</b><small>BOND FOREVER</small></a>
+  <nav class="nav"><a href="#contact">Contact us</a></nav>
+</header>
+<div id="intro" aria-hidden="true"><div><b>STALIX</b><u></u><small>BOND FOREVER</small></div></div>
+<div id="bg" aria-hidden="true"></div>
+<div id="big" aria-hidden="true">SOLID STRENGTH</div>
+<nav id="steps" aria-label="Scroll to a scene"><button data-t="0.02">Adhesive</button><button data-t="0.33">Laying</button><button data-t="0.8">Grout</button></nav>
+<div id="rail" aria-hidden="true"><i></i></div>
+<button id="aiBtn" class="fab" aria-expanded="false" aria-controls="aiPanel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h18v12H8l-5 4z"/></svg><span>Ask Stalix AI</span></button>
+<aside id="aiPanel" class="ai" hidden aria-label="Stalix assistant">
+  <div class="aih"><b>Stalix assistant</b><button id="aiX" aria-label="Close assistant">×</button></div>
+  <div id="aiLog" class="ailog" aria-live="polite"></div>
+  <div id="aiQ" class="aiq"></div>
+  <form id="aiForm"><input id="aiIn" placeholder="Ask about products or contact" autocomplete="off" aria-label="Your question"><button>Send</button></form>
+</aside>
+<div id="fallback"><p>This page needs WebGL to show the 3D scene.</p></div>
+
+<main id="top"><div id="track"></div></main>
+
+<section class="cap" id="c0">
+  <h1>Built for maximum grip.</h1>
+  <p>Complete tiling solutions designed for maximum grip and lifelong durability. Scroll to see how a floor goes down.</p>
+  <a class="btn" href="#contact">Contact us</a>
+</section>
+<section class="cap r" id="c1">
+  <h2>Every tile, locked in.</h2>
+  <p>ST-108 is a polymer modified tile adhesive made for effortless workability and rock-solid grip on tile and stone.</p>
+  <dl class="spec" style="text-align:left;margin-left:auto;width:max-content">
+    <dt>Class</dt><dd>C1T, EN 12004</dd>
+    <dt>Colour</dt><dd>Grey, Type-1</dd>
+    <dt>Pack</dt><dd>20 kg bag</dd><dt>Orders</dt><dd><a href="#contact" style="color:var(--orange)">Enquire about ST-108</a></dd>
+  </dl>
+</section>
+<section class="cap" id="c2">
+  <h2>Joints that outlast the floor.</h2>
+  <p>Finish with Stalix tile grout and two-part epoxy grout. Solid strength across every wall and floor.</p>
+  <a class="btn" href="#contact">Contact us</a>
+</section>
+
+<section id="range">
+  <h2>Complete tiling solutions.</h2>
+  <div class="grid">
+    <article class="pc"><div class="top" style="background:#b5532b">ST-108</div><div class="in"><p>Polymer modified tile adhesive, class C1T to EN 12004. Grey, Type-1, 20 kg bag, for tile and stone applications.</p><button data-q="Tell me about ST-108 tile adhesive" onclick="stalixAsk(this.dataset.q)">Ask about this product</button></div></article>
+    <article class="pc"><div class="top" style="background:#e8741c;color:#17120c">Tile Grout</div><div class="in"><p>Finishes the joints between tiles for a clean floor and wall that lasts.</p><button data-q="Tell me about Stalix tile grout" onclick="stalixAsk(this.dataset.q)">Ask about this product</button></div></article>
+    <article class="pc"><div class="top" style="background:#4b5a2c">Epoxy Grout</div><div class="in"><p>Epoxy grout supplied in a bucket with companion bottles, for joints built to last.</p><button data-q="Tell me about Stalix epoxy grout" onclick="stalixAsk(this.dataset.q)">Ask about this product</button></div></article>
+  </div>
+</section>
+
+<footer id="contact">
+  <h2>Bond Forever.</h2>
+  <div class="bar"></div>
+  <div class="cols">
+    <div><h3>Factory and office</h3><p><a class="t" href="https://www.google.com/maps/search/?api=1&query=Satnam+Industrial+Estate+Halvad+Road+Morbi+363642" target="_blank" rel="noopener">Survey no. 211, P4, Plot no. 5, Satnam Industrial Estate, Halvad Road, Morbi 363642</a></p></div>
+    <div><h3>Business enquiries</h3><p>Message us on Instagram for dealer and bulk orders.</p><a class="btn" href="https://www.instagram.com/stalix_chem_industries/" target="_blank" rel="noopener">Message Stalix</a></div>
+    <div><h3>Website</h3><p><a class="t" href="https://www.stalixchemical.com" target="_blank" rel="noopener">www.stalixchemical.com</a></p></div>
+  </div>
+  <div class="links">
+    <a href="https://www.instagram.com/stalix_chem_industries/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/1453545977839236" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Satnam+Industrial+Estate+Halvad+Road+Morbi+363642" target="_blank" rel="noopener">Open in Google Maps</a>
+    <a href="https://www.stalixchemical.com" target="_blank" rel="noopener">Website</a>
+  </div>
+  <p class="fine">© Stalix Chemical Industries. Chemical manufacturing and supply.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var BG=0xe8e9e8, ORANGE=0xe8741c;
+var cv=document.createElement('canvas');document.body.prepend(cv);
+var R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){document.getElementById('fallback').style.display='grid';return}
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(BG,0);
+var S=new THREE.Scene();S.fog=new THREE.Fog(0xd3d6d7,16,60);
+var cam=new THREE.PerspectiveCamera(42,1,.1,100);
+S.add(new THREE.HemisphereLight(0xffffff,0x9a9a96,.85));
+var dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(5,9,6);S.add(dl);
+var rim=new THREE.PointLight(ORANGE,1.1,30);rim.position.set(-6,3,-4);S.add(rim);
+
+function tex(w,h,fn){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');fn(x,w,h);var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+var F='italic 800 ';
+function logo(x,cx,y,sz,col){x.fillStyle=col;x.font=F+sz+'px Archivo,Arial';x.textAlign='center';x.fillText('STALIX',cx,y);var w=x.measureText('STALIX').width;x.fillStyle='#e8741c';x.fillRect(cx-w/2,y+sz*.14,w,sz*.07)}
+function blob(x,y,z,s){var t=tex(128,128,function(c){var g=c.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(0,0,0,.38)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});var m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);S.add(m)}
+
+function bagTex(kind){return tex(512,768,function(x,w,h){
+ x.fillStyle='#f4f3ef';x.fillRect(0,0,w,h);
+ if(kind==='adh'){
+  logo(x,300,120,70,'#232527');x.fillStyle='#232527';x.font='500 20px Archivo,Arial';x.fillText('BOND FOREVER',300,176);
+  x.fillStyle='#b5532b';x.fillRect(220,230,260,430);
+  x.fillStyle='#fff';x.font=F+'92px Archivo,Arial';x.fillText('C1T',350,330);
+  x.font='500 22px Archivo,Arial';x.fillText('EN 12004 | Grey',350,372);x.font='700 28px Archivo,Arial';x.fillText('TYPE-1',350,420);
+  for(var i=0;i<4;i++){x.fillStyle='rgba(255,255,255,.28)';x.fillRect(250+(i%2)*110,460+Math.floor(i/2)*90,95,75)}
+  x.save();x.translate(110,640);x.rotate(-Math.PI/2);x.fillStyle='#b5532b';x.font=F+'120px Archivo,Arial';x.textAlign='left';x.fillText('ST-108',0,0);x.restore();
+  x.fillStyle='#232527';x.font='500 22px Archivo,Arial';x.textAlign='left';x.fillText('Polymer modified',24,210);
+  x.fillStyle='#c9a56a';x.fillRect(0,690,w,78);x.fillStyle='#fff';x.font='700 36px Archivo,Arial';x.textAlign='center';x.fillText('20 Kg',w/2,742);
+ }else{
+  x.fillStyle='#e8741c';x.fillRect(0,330,w,438);
+  logo(x,w/2,130,86,'#232527');x.fillStyle='#232527';x.font='500 22px Archivo,Arial';x.textAlign='center';x.fillText('BOND FOREVER',w/2,190);
+  x.fillStyle='#fff';x.font=F+'92px Archivo,Arial';x.fillText('TILE',w/2,470);x.fillText('GROUT',w/2,570);
+  x.font='500 24px Archivo,Arial';x.fillText('Bond Forever',w/2,660)}
+})}
+function mkBag(kind,W,H,D){
+ var g=new THREE.BoxGeometry(W,H,D,14,18,6),p=g.attributes.position;
+ for(var i=0;i<p.count;i++){var x=p.getX(i),y=p.getY(i),z=p.getZ(i);var f=Math.max(0,1-Math.pow(x/(W/2),2))*Math.max(0,1-Math.pow(y/(H/2),2));p.setZ(i,z+Math.sign(z)*D*.16*f);p.setY(i,y-Math.max(0,y/(H/2)-.82)*0)}
+ g.computeVertexNormals();
+ var side=new THREE.MeshStandardMaterial({color:0xf0eee9,roughness:.8}),t=bagTex(kind),
+ fr=new THREE.MeshStandardMaterial({map:t,roughness:.6});
+ return new THREE.Mesh(g,[side,side,side,side,fr,fr]);
+}
+function labelTex(txt,green){return tex(512,256,function(x,w,h){
+ x.fillStyle='#1a1b1c';x.fillRect(0,0,w,h);x.fillStyle=green?'#4b5a2c':'#e8741c';x.fillRect(0,40,w,176);
+ logo(x,w/2,110,56,'#fff');x.fillStyle='#fff';x.font='700 30px "Archivo Narrow",Arial';x.textAlign='center';x.fillText(txt,w/2,172);
+ x.fillStyle='#e8741c';x.fillRect(0,200,w,6)})}
+function mkBucket(){
+ var g=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x1d1e20,roughness:.35,metalness:.1});
+ var lab=new THREE.MeshStandardMaterial({map:labelTex('EPOXY GROUT',true),roughness:.5});
+ var b=new THREE.Mesh(new THREE.CylinderGeometry(1.15,.98,1.6,48),[lab,dark,dark]);g.add(b);
+ var l=new THREE.Mesh(new THREE.CylinderGeometry(1.22,1.22,.2,48),dark);l.position.y=.88;g.add(l);
+ var h=new THREE.Mesh(new THREE.TorusGeometry(1.1,.04,8,40,Math.PI),new THREE.MeshStandardMaterial({color:0x888888,metalness:.8,roughness:.3}));h.position.y=.95;g.add(h);
+ return g}
+function mkBottle(){
+ var g=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x1d1e20,roughness:.35});
+ var lab=new THREE.MeshStandardMaterial({map:labelTex('EPOXY GROUT',true),roughness:.5});
+ g.add(new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,1.1,32),[lab,dark,dark]));
+ var n=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,.2,24),dark);n.position.y=.65;g.add(n);
+ var c=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.14,24),new THREE.MeshStandardMaterial({color:0xe8741c,roughness:.4}));c.position.y=.82;g.add(c);return g}
+
+/* hero bag */
+var bag=mkBag('adh',2,3,.9);bag.position.set(0,0,0);S.add(bag);blob(0,-1.5,0,4.2);
+var halo=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.MeshBasicMaterial({map:tex(256,256,function(c){var g=c.createRadialGradient(128,128,10,128,128,128);g.addColorStop(0,'rgba(232,116,28,.55)');g.addColorStop(1,'rgba(232,116,28,0)');c.fillStyle=g;c.fillRect(0,0,256,256)}),transparent:true,depthWrite:false,fog:false}));halo.position.set(0,0,-2.5);S.add(halo);
+/* tile floor at z=-14 */
+var FZ=-14,FY=-1.2,COLS=7,ROWS=5,PITCH=.98,tiles=[];
+var slab=new THREE.Mesh(new THREE.BoxGeometry(COLS*PITCH+.3,.2,ROWS*PITCH+.3),new THREE.MeshStandardMaterial({color:0x6f6c66,roughness:.95}));slab.position.set(0,FY-.17,FZ);S.add(slab);
+var ridges=[];for(var q=0;q<14;q++){var rg=new THREE.Mesh(new THREE.BoxGeometry(COLS*PITCH,.06,.1),new THREE.MeshStandardMaterial({color:0x9a9489,roughness:.9}));rg.position.set(0,FY-.03,FZ-(ROWS*PITCH)/2+.2+q*(ROWS*PITCH-.4)/13);rg.scale.x=.001;S.add(rg);ridges.push(rg)}
+var cols=[0xdad4c8,0xcec6b7,0xe4dfd5,0xc4bcae];
+for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
+ var m=new THREE.Mesh(new THREE.BoxGeometry(.9,.1,.9),new THREE.MeshStandardMaterial({color:cols[(r*3+c*2)%4],roughness:.4}));
+ var tx=(c-(COLS-1)/2)*PITCH,tz=FZ+(r-(ROWS-1)/2)*PITCH;
+ m.userData={tx:tx,tz:tz,sx:tx+(Math.random()-.5)*5,sy:7+Math.random()*4,sz:tz+(Math.random()-.5)*4,rx:(Math.random()-.5)*6,rz:(Math.random()-.5)*6,d:Math.random()*.7};
+ S.add(m);tiles.push(m)}
+/* grout scene at z=-28 */
+var GZ=-28,GY=-1;
+var bucket=mkBucket();bucket.position.set(0,GY+.8,GZ);S.add(bucket);
+var b1=mkBottle();b1.position.set(-1.9,GY+.55,GZ+.9);var b2=mkBottle();b2.position.set(1.9,GY+.55,GZ+.6);b2.rotation.y=2;S.add(b1,b2);
+var gb=mkBag('grout',1.5,2.2,.7);gb.position.set(3.4,GY+1.1,GZ-.4);gb.rotation.y=-.5;S.add(gb);
+var ab=mkBag('adh',1.6,2.4,.7);ab.position.set(-3.5,GY+1.2,GZ-.4);ab.rotation.y=.5;S.add(ab);
+[[0,GZ,4],[-1.9,GZ+.9,1.4],[1.9,GZ+.6,1.4],[3.4,GZ-.4,3],[-3.5,GZ-.4,3]].forEach(function(a){blob(a[0],GY+.01,a[1],a[2])});
+var gnd=new THREE.Mesh(new THREE.PlaneGeometry(40,24),new THREE.MeshStandardMaterial({color:0xdcdddc,roughness:1,transparent:true,opacity:0}));gnd.rotation.x=-Math.PI/2;gnd.position.set(0,GY-.02,GZ-2);S.add(gnd);
+/* dust */
+var N=500,pa=new Float32Array(N*3);for(var i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*28;pa[i*3+1]=Math.random()*9-2;pa[i*3+2]=10-Math.random()*50}
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+var dust=new THREE.Points(pg,new THREE.PointsMaterial({color:ORANGE,size:.05,transparent:true,opacity:.55}));S.add(dust);
+
+var K=[{t:0,p:[0,.3,7.5],l:[0,0,0]},{t:.38,p:[0,3.6,-8.6],l:[0,-1.2,-14]},{t:.78,p:[.4,1.3,-22.5],l:[0,0,-28]},{t:1,p:[0,1,-23.8],l:[0,.1,-28]}];
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
+function ss(t,a,b){var x=cl((t-a)/(b-a),0,1);return x*x*(3-2*x)}
+function lv(a,b,k){return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}
+var caps=[[document.getElementById('c0'),-1,.17],[document.getElementById('c1'),.22,.6],[document.getElementById('c2'),.66,.98]];
+var rail=document.querySelector('#rail i'),track=document.getElementById('track');
+var t=0,tt=0,mx=0,my=0,look=new THREE.Vector3(),T0=performance.now();
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<700?58:42;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+bag.userData.q='Tell me about ST-108 tile adhesive';ab.userData.q=bag.userData.q;bucket.userData.q='Tell me about Stalix epoxy grout';b1.userData.q=bucket.userData.q;b2.userData.q=bucket.userData.q;gb.userData.q='Tell me about Stalix tile grout';
+var rc=new THREE.Raycaster(),m2=new THREE.Vector2();
+function pick(e){if(e.target!==cv)return null;var L=t<.3?[bag]:t>.62?[bucket,b1,b2,gb,ab]:[];if(!L.length)return null;m2.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);rc.setFromCamera(m2,cam);var h=rc.intersectObjects(L,true)[0];if(!h)return null;var o=h.object;while(o&&!o.userData.q)o=o.parent;return o?o.userData.q:null}
+addEventListener('mousemove',function(e){cv.style.cursor=pick(e)?'pointer':'default'});
+addEventListener('click',function(e){var q=pick(e);if(q&&window.stalixAsk)window.stalixAsk(q)});
+var big=document.getElementById('big'),stepB=[].slice.call(document.querySelectorAll('#steps button'));stepB.forEach(function(b){b.onclick=function(){scrollTo({top:parseFloat(b.dataset.t)*(track.offsetHeight-innerHeight),behavior:'smooth'})}});
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function frame(now){
+ var s=now/1000;
+ tt=cl(scrollY/Math.max(1,track.offsetHeight-innerHeight),0,1);
+ t+=(tt-t)*(still?1:.07);
+ var i=0;while(i<K.length-2&&t>K[i+1].t)i++;
+ var a=K[i],b=K[i+1],k=ss(t,a.t,b.t);
+ var p=lv(a.p,b.p,k),l=lv(a.l,b.l,k);
+ cam.position.set(p[0]+mx*.9,p[1]-my*.5,p[2]);look.set(l[0],l[1],l[2]);cam.lookAt(look);cam.rotateZ(Math.sin(t*Math.PI*3)*.02);rim.position.set(cam.position.x-6+mx*10,3-my*4,cam.position.z-4);
+ /* hero bag: spins with scroll, then slides aside */
+ var mv=ss(t,.03,.2);
+ bag.position.set(-mv*5.2,Math.sin(s*1.1)*.08+mv*.6,-mv*1.5);
+ bag.rotation.set(mv*.2,t*Math.PI*5+Math.sin(s*.5)*.12,mv*-.15);
+ ridges.forEach(function(rg,i){rg.scale.x=Math.max(.001,ss(t,.04+i*.004,.11+i*.004))});halo.material.opacity=1-mv;halo.position.x=bag.position.x;halo.position.y=bag.position.y;
+ /* tiles fall and lock */
+ tiles.forEach(function(m){var d=m.userData,u=cl((t-.1-d.d*.14)/.17,0,1),e=1-Math.pow(1-u,3);
+  m.position.set(d.sx+(d.tx-d.sx)*e,d.sy+(FY-d.sy)*e-Math.sin(cl((u-.8)/.2,0,1)*Math.PI)*.05,d.sz+(d.tz-d.sz)*e);
+  m.rotation.set(d.rx*(1-e),(1-e)*3,d.rz*(1-e));m.visible=u>0});
+ /* grout products rise */
+ var g=ss(t,.58,.8);
+ [[bucket,GY+.8,0],[b1,GY+.55,.1],[b2,GY+.55,.2],[gb,GY+1.1,.3],[ab,GY+1.2,.4]].forEach(function(o){var q=cl(g*1.6-o[2],0,1);o[0].position.y=o[1]+(1-q)*-3;o[0].rotation.y+=(still?0:.003)});
+ dust.rotation.y=s*.01;dust.position.y=Math.sin(s*.4)*.2;
+ /* captions */
+ caps.forEach(function(c){var o=ss(t,c[1],c[1]+.05)*(1-ss(t,c[2]-.05,c[2]));if(c[1]<0)o=1-ss(t,c[2]-.07,c[2]);c[0].style.opacity=o;c[0].style.pointerEvents=o>.5?'auto':'none';c[0].style.transform='translateY('+((1-o)*24)+'px)'});
+ rail.style.height=(t*100)+'%';document.getElementById('bg').style.setProperty('--t',t.toFixed(3));big.style.opacity=1-ss(t,.02,.16);big.style.transform='translateX('+(-t*60)+'vw)';var ai2=t<.2?0:t<.62?1:2;stepB.forEach(function(b,i){b.classList.toggle('on',i===ai2)});
+ R.render(S,cam);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},fab=$('aiBtn'),pan=$('aiPanel'),log=$('aiLog'),inp=$('aiIn'),qs=$('aiQ');
+var KB='You are the website assistant for Stalix Chemical Industries (tagline: Bond Forever), a chemical manufacturer and supplier of tiling products in Morbi, Gujarat, India. Products: ST-108 polymer modified tile adhesive (class C1T, EN 12004, grey, Type-1, 20 kg bag, for tile and stone, easy workability, strong grip); Stalix tile grout; Stalix epoxy grout, supplied in a bucket with companion bottles. Address: Survey no. 211, P4, Plot no. 5, Satnam Industrial Estate, Halvad Road, Morbi 363642. Business enquiries: message the Instagram page stalix_chem_industries. Website: www.stalixchemical.com. Rules: reply in 1 to 3 short plain-text sentences, in the customer’s language. Never invent prices, phone numbers, emails, certifications, coverage rates, dealers or technical data beyond these facts; if something is not listed, say you do not have it and point to the Instagram page or the Contact section of the site.';
+var hist=[],busy=false,sm=null;
+function add(c,t){var d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function local(q){q=q.toLowerCase();
+ if(/st-?108|adhesive|c1t|glue/.test(q))return 'ST-108 is Stalix polymer modified tile adhesive: class C1T (EN 12004), grey, Type-1, in a 20 kg bag, made for tile and stone with easy workability and strong grip.';
+ if(/epoxy|hardener/.test(q))return 'Stalix epoxy grout comes in a bucket with companion bottles, made for strong, long-lasting tile joints.';
+ if(/grout/.test(q))return 'Stalix tile grout finishes the joints between tiles. We also make a two-part epoxy grout.';
+ if(/where|address|locat|map|morbi|factory|visit/.test(q))return 'We are at Survey no. 211, P4, Plot no. 5, Satnam Industrial Estate, Halvad Road, Morbi 363642. There is a Google Maps link at the bottom of the page.';
+ if(/order|price|cost|buy|dealer|contact|phone|call|enquir|quote/.test(q))return 'For orders, pricing and dealer enquiries, message us on Instagram (stalix_chem_industries) or use the Contact section below. I do not have prices or phone numbers here.';
+ return 'I can help with ST-108 adhesive, tile grout, epoxy grout and how to reach us. For anything else, message us on Instagram.'}
+async function ask(q){if(busy||!q)return;busy=true;add('u',q);hist.push({role:'user',content:q});var b=add('a','…'),txt='';
+ try{if(!sm&&window.claude)sm=await window.claude.use('sample');if(!sm)throw 0;
+  var h=hist.slice(-7);while(h.length&&h[0].role!=='user')h.shift();
+  var input=h.map(function(m,i){return{role:m.role,content:i===0?KB+'\n\nCustomer: '+m.content:m.content}});
+  var r=await sm(input,{cache:false,modelTier:'quick',onText:function(x){b.textContent=x.text;log.scrollTop=log.scrollHeight}});
+  txt=(r&&r.text||'').trim()}catch(e){txt=''}
+ if(!txt)txt=local(q);b.textContent=txt;hist.push({role:'assistant',content:txt});busy=false;log.scrollTop=log.scrollHeight}
+function open(){pan.hidden=false;fab.setAttribute('aria-expanded','true');
+ if(!log.children.length){add('a','Hello. I can answer questions about ST-108 adhesive, grout and how to reach us. You can also click any product in the 3D scene.');
+  ['What is ST-108?','Tell me about epoxy grout','Where are you located?','How do I place an order?'].forEach(function(s){var k=document.createElement('button');k.type='button';k.textContent=s;k.onclick=function(){ask(s)};qs.appendChild(k)})}
+ inp.focus()}
+function close(){pan.hidden=true;fab.setAttribute('aria-expanded','false')}
+fab.onclick=function(){pan.hidden?open():close()};$('aiX').onclick=close;
+$('aiForm').onsubmit=function(e){e.preventDefault();var v=inp.value.trim();inp.value='';ask(v)};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!pan.hidden)close()});
+window.stalixAsk=function(q){if(pan.hidden)open();ask(q)};
+})();
+</script>
+</body>
+</html>
